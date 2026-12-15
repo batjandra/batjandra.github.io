@@ -10,6 +10,10 @@ date: 2026-07-29
 venue: 'COLM 2026 LLA Workshop'
 paperurl: 'https://arxiv.org/abs/2607.27497'
 selected_order: 1
+figure: skillsmith-fig1.png
+figure_caption: "SkillSmith · Figure 1"
+figure_alt: "SkillSmith combines source text and prefix weights to generate a new prefix for a frozen language model."
+summary: "SkillSmith combines a model’s existing skills with knowledge from text to generate new skills."
 ---
 
 SkillSmith combines parametric skills with textual knowledge to produce new capabilities. Given learned prefix weights, text, and a target instruction, the model generates new prefix weights for the desired skill. This brings skill composition and text-based adaptation into a shared framework, outperforming text-only and weight-only baselines in our experiments.

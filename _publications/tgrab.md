@@ -8,6 +8,11 @@ excerpt: "A synthetic benchmark that isolates temporal reasoning skills and expo
 date: 2025-07-14
 venue: 'KDD 2026 · Data & Benchmarks (Oral)'
 selected_order: 3
+# Logo embedded in Figure 1, page 2 of arXiv:2507.10183.
+thumbnail: tgrab-logo.png
+logo: true
+figure_alt: "T-GRAB logo"
+summary: "We test whether temporal graph models can recognise repeating patterns, delayed effects and long-range dependencies."
 codeurl: 'https://github.com/alirezadizaji/T-GRAB'
 venue_note: 'Also presented at the KDD 2025 MLoG-GenAI Workshop (Oral).'
 paperurl: 'https://arxiv.org/abs/2507.10183'

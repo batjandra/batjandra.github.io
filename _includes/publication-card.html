@@ -1,10 +1,24 @@
-<article class="publication-card{% if include.compact %} publication-card--compact{% endif %}">
-  <h3><a href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a></h3>
-  {% if include.compact %}
-    <p class="publication-venue">{{ include.paper.venue | escape }}</p>
-  {% else %}
-    {% include publication-meta.html paper=include.paper %}
+<article class="entry{% if include.compact %} feature{% endif %}">
+  {% if include.compact and include.paper.figure %}
+    <a class="paper-figure" href="{{ include.paper.figure | prepend: '/images/research/' | relative_url }}"
+       aria-label="Enlarge {{ include.paper.figure_caption | escape }}" data-caption="{{ include.paper.figure_caption | escape }}">
+      <img src="{{ include.paper.figure | prepend: '/images/research/' | relative_url }}" loading="lazy" alt="{{ include.paper.figure_alt | escape }}">
+      {% include icon.html name="expand" %}
+    </a>
+  {% elsif include.compact and include.paper.thumbnail %}
+    <img class="paper-figure{% if include.paper.logo %} paper-logo{% endif %}" src="{{ include.paper.thumbnail | prepend: '/images/research/' | relative_url }}" loading="lazy" alt="{{ include.paper.figure_alt | escape }}">
   {% endif %}
-  <div class="publication-summary">{{ include.paper.excerpt | markdownify }}</div>
-  {% include publication-links.html paper=include.paper %}
+  <div>
+    {% if include.compact %}
+      <p class="publication-venue">{{ include.paper.venue | escape }}</p>
+    {% endif %}
+    <h3><a href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a></h3>
+    {% if include.compact %}
+      <p class="summary">{{ include.paper.summary | default: include.paper.excerpt | escape }}</p>
+    {% else %}
+      {% include publication-meta.html paper=include.paper %}
+      <div class="summary">{{ include.paper.excerpt | markdownify }}</div>
+    {% endif %}
+    {% include publication-links.html paper=include.paper %}
+  </div>
 </article>

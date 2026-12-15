@@ -1,0 +1,11 @@
+---
+layout: research
+---
+<article class="paper">
+  <a class="direction" href="{{ '/publications/' | relative_url }}">{% include icon.html name="left" %} All publications</a>
+  <h1>{{ page.title | escape }}</h1>
+  {% include publication-meta.html paper=page %}
+  {% include publication-links.html paper=page %}
+  <h2>Abstract</h2>
+  {{ content }}
+</article>

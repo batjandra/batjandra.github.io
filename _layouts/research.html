@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB" id="top">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include seo.html %}
+    <link rel="icon" href="{{ '/images/paper-bat.svg' | relative_url }}" type="image/svg+xml">
+    <link rel="preload" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <link rel="alternate" href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml" title="{{ site.title }} Feed">
+    <script>
+      const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
+      const root = document.documentElement;
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      function applyTheme() {
+        root.dataset.theme = choice || (darkMode.matches ? 'dark' : 'light');
+        document.getElementById('theme')?.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+      }
+      applyTheme();
+    </script>
+    {% if page.math %}
+    <script>window.MathJax = {tex: {inlineMath: [['$', '$']]}};</script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    {% endif %}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="identity" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name }} home">
+        <img src="{{ '/images/paper-bat.svg' | relative_url }}" alt="" width="50" height="46">
+        {% unless page.url == '/' %}<span>{{ site.author.name }}</span>{% endunless %}
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a>
+        {% for item in site.data.navigation.main %}
+          <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% elsif page.collection == 'publications' and item.url == '/publications/' %} aria-current="true"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+        <button id="theme" type="button" aria-label="Dark mode" hidden>
+          {% include icon.html name="moon" %}{% include icon.html name="sun" %}
+        </button>
+      </nav>
+    </header>
+    <main id="main">
+      {{ content }}
+    </main>
+    <footer class="end">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+      <a href="#top">Back to top {% include icon.html name="up" %}</a>
+    </footer>
+    <script>
+      const button = document.getElementById('theme');
+      applyTheme();
+      button.hidden = false;
+      button.onclick = () => {
+        choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        try { localStorage.setItem('theme', choice); } catch {}
+      };
+      darkMode.addEventListener('change', applyTheme);
+    </script>
+    {% include analytics.html %}
+  </body>
+</html>

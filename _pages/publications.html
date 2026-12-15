@@ -1,36 +1,25 @@
 ---
-layout: archive
+layout: research
 title: "Publications"
+description: "Conference papers, workshop papers and preprints by Benedict Aaron Tjandra."
 permalink: /publications/
-author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">For citations and updates, see <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2>
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include publication-card.html paper=post %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include publication-card.html paper=post %}
-  {% endfor %}
-{% endif %}
-
-
-
+<div class="section-heading page-heading">
+  <h1>{{ page.title }}</h1>
+  <a class="direction" href="{{ site.author.googlescholar | escape }}">Google Scholar {% include icon.html name="external" %}</a>
+</div>
+{% assign recent = site.publications | reverse %}
+{% for category in site.publication_category %}
+  {% assign papers = recent | where: "category", category[0] %}
+  {% if papers.size > 0 %}
+    <section class="catalogue">
+      <h2>{{ category[1].title }}</h2>
+      <div>
+        {% for paper in papers %}
+          {% include publication-card.html paper=paper %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endfor %}

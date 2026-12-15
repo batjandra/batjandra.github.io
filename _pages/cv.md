@@ -1,13 +1,16 @@
 ---
-layout: archive
+layout: research
 title: "CV"
 permalink: /cv/
-author_profile: false
 redirect_from:
   - /resume
 ---
 
-<p><a class="btn btn--primary" href="{{ '/files/CV_Aaron_Tjandra_Research.pdf' | relative_url }}" download="CV_Aaron_Tjandra_Research.pdf">Download CV (PDF)</a></p>
+<div class="section-heading page-heading">
+  <h1>Curriculum vitae</h1>
+  <a class="direction" href="{{ '/files/CV_Aaron_Tjandra_Research.pdf' | relative_url }}" download="CV_Aaron_Tjandra_Research.pdf">{% include icon.html name="download" %} Download CV (PDF)</a>
+</div>
+<p class="cv-note">{{ site.author.bio }}</p>
 
 <div class="cv-preview" aria-label="CV preview">
   <figure>

@@ -1,4 +1,5 @@
 <div class="publication-links">
-  {% if include.paper.paperurl %}<a href="{{ include.paper.paperurl }}">Paper <span aria-hidden="true">↗</span></a>{% endif %}
-  {% if include.paper.codeurl %}<a href="{{ include.paper.codeurl }}">Code <span aria-hidden="true">↗</span></a>{% endif %}
+  {% if include.paper.paperurl %}<a href="{{ include.paper.paperurl | escape }}" aria-label="Paper for {{ include.paper.title | escape }}">Paper {% include icon.html name="external" %}</a>{% endif %}
+  {% if include.paper.codeurl %}<a href="{{ include.paper.codeurl | escape }}" aria-label="Code for {{ include.paper.title | escape }}">Code {% include icon.html name="external" %}</a>{% endif %}
+  {% if include.paper.url != page.url %}<a class="abstract" href="{{ include.paper.url | relative_url }}" aria-label="Abstract for {{ include.paper.title | escape }}">Abstract {% include icon.html name="right" %}</a>{% endif %}
 </div>

@@ -1,40 +1,46 @@
 ---
+layout: research
 permalink: /
 title: "About"
-author_profile: true
-profile_header: true
+header:
+  image: aaron-neutral.jpg
 redirect_from:
   - /about/
   - /about.html
 ---
 
-<div class="profile-home">
-  <div class="profile-intro" markdown="1">
-I'm a Senior Research Engineer at Google DeepMind in London, working on **Gemini pre-training and continual learning**.
-
-## About
-
-My research spans language models, temporal graph learning, and the theoretical foundations of neural architectures. Recent work includes SkillSmith, which combines learned skills with textual knowledge, and research on the trade-off between information propagation speed and fidelity in computational graphs.
+<section class="intro" aria-labelledby="name">
+  <h1 id="name">{{ site.author.name }}</h1>
+  <img class="portrait" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" width="800" height="800" alt="Portrait of {{ site.author.name }}">
+  <div class="bio">
+    <p>I’m an AI researcher in London. My interests span pretraining and continual learning.</p>
+    <p>Previously, I was at <a href="https://deepmind.google/">Google DeepMind</a> as a Senior Research Engineer, where I led one of the major modelling streams for <span>Gemini pretraining</span> and did some work on continual learning and information propagation theory. I’m currently on garden leave.</p>
+    <p>In the next several months, I’ll be joining <a href="https://elevenlabs.io/">ElevenLabs</a> to take part in leading their pretraining efforts.</p>
+    <nav class="contact" aria-label="Contact and profiles">
+      <a href="mailto:{{ site.author.email }}">{% include icon.html name="mail" %} Email</a>
+      <a href="{{ site.author.googlescholar | escape }}">{% include icon.html name="scholar" %} Google Scholar</a>
+      <a href="https://github.com/{{ site.author.github }}">{% include icon.html name="github" %} GitHub</a>
+    </nav>
   </div>
+</section>
 
-  <nav class="profile-links" aria-label="Profile links">
-    <a href="{{ '/cv/' | relative_url }}">CV <span aria-hidden="true">→</span></a>
-    <a href="{{ site.author.googlescholar }}">Google Scholar <span aria-hidden="true">↗</span></a>
-    <a href="mailto:{{ site.author.email }}">Email <span aria-hidden="true">↗</span></a>
-  </nav>
+<section class="background" aria-labelledby="background">
+  <h2 id="background">Background</h2>
+  <div>
+    <p>I completed my MSc in Advanced Computer Science at Oxford, where I worked with <a href="https://www.cs.ox.ac.uk/people/yarin.gal/website/">Yarin Gal</a> in <a href="https://oatml.cs.ox.ac.uk/">OATML</a> on uncertainty in language models and with <a href="https://www.cs.ox.ac.uk/people/michael.bronstein/">Michael Bronstein</a> on temporal graph learning. Before that, I graduated as valedictorian of my cohort at Cambridge.</p>
+    <p>I’ve held research positions at Oxford, Cambridge, Mila and EMBL-EBI.</p>
+  </div>
+</section>
 
-  <section aria-labelledby="selected-publications">
+<section class="selected" aria-labelledby="selected-publications">
+  <div class="section-heading">
     <h2 id="selected-publications">Selected publications</h2>
-    {% assign selected_publications = site.publications | where_exp: "paper", "paper.selected_order != nil" | sort: "selected_order" %}
-    {% for paper in selected_publications %}
-      {% include publication-card.html paper=paper compact=true %}
-    {% endfor %}
-    <p class="all-publications"><a href="{{ '/publications/' | relative_url }}">View all publications <span aria-hidden="true">→</span></a></p>
-  </section>
+    <a class="direction" href="{{ '/publications/' | relative_url }}">All publications {% include icon.html name="right" %}</a>
+  </div>
+  {% assign selected = site.publications | where_exp: "paper", "paper.selected_order != nil" | sort: "selected_order" %}
+  {% for paper in selected %}
+    {% include publication-card.html paper=paper compact=true %}
+  {% endfor %}
+</section>
 
-  <section class="profile-background" aria-labelledby="background" markdown="1">
-## Background
-
-I completed my MSc in Advanced Computer Science at the University of Oxford, where I worked with [Yarin Gal](https://www.cs.ox.ac.uk/people/yarin.gal/website/) in [OATML](https://oatml.cs.ox.ac.uk/) on language-model uncertainty and with [Michael Bronstein](https://www.cs.ox.ac.uk/people/michael.bronstein/) on temporal graph learning. Before that, I studied at the University of Cambridge, where I graduated as **valedictorian of my cohort**. I've also held research appointments at Oxford, Cambridge, Mila, and EMBL-EBI, and previously worked in engineering at [XTX Markets](https://www.xtxmarkets.com/) and [Amazon Web Services](https://aws.amazon.com/).
-  </section>
-</div>
+{% include figure-viewer.html %}

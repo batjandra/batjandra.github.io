@@ -1,0 +1,40 @@
+<dialog class="figure-viewer" aria-labelledby="figure-title">
+  <form method="dialog">
+    <strong id="figure-title"></strong>
+    <button class="zoom" type="button">Zoom in</button>
+    <button aria-label="Close figure" autofocus>{% include icon.html name="close" %}</button>
+  </form>
+  <div class="figure-scroll"></div>
+  <p></p>
+</dialog>
+<script>
+  const viewer = document.querySelector('.figure-viewer');
+  if (viewer.showModal) {
+    const figureScroll = viewer.querySelector('.figure-scroll');
+    const zoom = viewer.querySelector('.zoom');
+    function setZoom(enlarge) {
+      figureScroll.classList.toggle('enlarged', enlarge);
+      zoom.textContent = enlarge ? 'Fit' : 'Zoom in';
+      figureScroll.scrollTo(0, 0);
+    }
+    zoom.addEventListener('click', () => setZoom(!figureScroll.classList.contains('enlarged')));
+    for (const link of document.querySelectorAll('a.paper-figure')) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const image = new Image();
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        viewer.querySelector('#figure-title').textContent = link.dataset.caption;
+        figureScroll.replaceChildren(image);
+        viewer.querySelector('p').textContent = image.alt;
+        setZoom(false);
+        viewer.showModal();
+      });
+    }
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+</script>
