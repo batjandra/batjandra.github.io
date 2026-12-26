@@ -14,11 +14,11 @@ redirect_from:
 
 <div class="cv-preview" aria-label="CV preview">
   <figure>
-    <img src="{{ '/images/cv/page-1.png' | relative_url }}" alt="CV page 1: work experience, education, and research experience. Download the PDF above for selectable text." width="1273" height="1800">
+    <img src="{{ '/images/cv/page-1.png' | relative_url }}" alt="CV page 1 covers work experience, education, and publications. Download the PDF above for selectable text." width="1273" height="1800">
     <figcaption>Page 1 of 2</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/images/cv/page-2.png' | relative_url }}" alt="CV page 2: research experience and publications. Download the PDF above for selectable text." width="1273" height="1800" loading="lazy">
+    <img src="{{ '/images/cv/page-2.png' | relative_url }}" alt="CV page 2 continues the publication list and covers research experience. Download the PDF above for selectable text." width="1273" height="1800" loading="lazy">
     <figcaption>Page 2 of 2</figcaption>
   </figure>
 </div>
